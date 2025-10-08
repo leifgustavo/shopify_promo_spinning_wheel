@@ -1,0 +1,346 @@
+<div class="bytebucht-spin-wrapper">
+  <h3>🎁 Dreh das Byte & sicher dir deinen Black Friday Bonus!</h3>
+  <div class="bytebucht-wheel-container">
+    <div class="bytebucht-pointer"></div>
+    <svg id="bytebucht-wheel" viewBox="0 0 300 300">
+      <defs>
+        <clipPath id="circle-clip">
+          <circle cx="150" cy="150" r="150"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#circle-clip)">
+        <g transform="translate(150,150)">
+          <!-- Segment 1: FREESHIP (oben, 0°) -->
+          <g class="segment" data-prize="FREESHIP" data-code="BF-FREESHIP" data-angle="0">
+            <path d="M0,0 L0,-150 A150,150 0 0,1 129.9,-75 Z" fill="#1a1a1a"></path>
+            <text x="65" y="-100" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">FREESHIP</text>
+          </g>
+          <!-- Segment 2: 20% (60°) -->
+          <g class="segment" data-prize="20%" data-code="BF-SAVE20" data-angle="60">
+            <path d="M0,0 L129.9,-75 A150,150 0 0,1 129.9,75 Z" fill="#2d2d2d"></path>
+            <text x="115" y="0" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">20%</text>
+          </g>
+          <!-- Segment 3: No Luck (120°) -->
+          <g class="segment" data-prize="No Luck 😅" data-code="" data-angle="120">
+            <path d="M0,0 L129.9,75 A150,150 0 0,1 0,150 Z" fill="#1a1a1a"></path>
+            <text x="65" y="100" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">No Luck 😅</text>
+          </g>
+          <!-- Segment 4: 5% (180°) -->
+          <g class="segment" data-prize="5%" data-code="BF-SAVE5" data-angle="180">
+            <path d="M0,0 L0,150 A150,150 0 0,1 -129.9,75 Z" fill="#2d2d2d"></path>
+            <text x="-65" y="100" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">5%</text>
+          </g>
+          <!-- Segment 5: 10% (240°) -->
+          <g class="segment" data-prize="10%" data-code="BF-SAVE10" data-angle="240">
+            <path d="M0,0 L-129.9,75 A150,150 0 0,1 -129.9,-75 Z" fill="#1a1a1a"></path>
+            <text x="-115" y="0" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">10%</text>
+          </g>
+          <!-- Segment 6: 15% (300°) -->
+          <g class="segment" data-prize="15%" data-code="BF-SAVE15" data-angle="300">
+            <path d="M0,0 L-129.9,-75 A150,150 0 0,1 0,-150 Z" fill="#2d2d2d"></path>
+            <text x="-65" y="-100" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">15%</text>
+          </g>
+          <circle r="20" fill="#fff"></circle>
+        </g>
+      </g>
+    </svg>
+    <button id="bytebucht-spin-btn" class="bytebucht-spin-button">JETZT DREHEN!</button>
+    <p class="bytebucht-attempts" id="bytebucht-attempts">Versuche übrig: <span id="attempts-count">3</span></p>
+  </div>
+  <div id="bytebucht-result" class="bytebucht-result"></div>
+</div>
+
+<style>
+  .bytebucht-spin-wrapper {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 40px;
+    text-align: center;
+    background: #000;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    border: 2px solid #333;
+  }
+
+  .bytebucht-spin-wrapper h3 {
+    color: #fff;
+    font-size: 26px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 8px rgba(255,255,255,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  .bytebucht-wheel-container {
+    position: relative;
+    width: 300px;
+    margin: 0 auto 20px;
+    background: transparent;
+    border-radius: 50%;
+    padding: 10px;
+  }
+
+  #bytebucht-wheel {
+    width: 100%;
+    height: 300px;
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
+    border-radius: 50%;
+  }
+
+  #bytebucht-wheel text {
+    pointer-events: none;
+  }
+
+  .bytebucht-pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #fff;
+    z-index: 10;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  }
+
+  .bytebucht-spin-button {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 18px 50px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255,255,255,0.3);
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .bytebucht-spin-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255,255,255,0.5);
+    background: #f5f5f5;
+  }
+
+  .bytebucht-spin-button:active {
+    transform: translateY(0);
+  }
+
+  .bytebucht-spin-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    background: #666;
+    color: #999;
+  }
+
+  .bytebucht-attempts {
+    color: #fff;
+    font-size: 14px;
+    margin-top: 15px;
+    opacity: 0.8;
+  }
+
+  .bytebucht-attempts span {
+    font-weight: bold;
+    color: #4dd0e1;
+  }
+
+  .bytebucht-result {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+    border: 2px solid #e0e0e0;
+  }
+
+  .bytebucht-result.show {
+    display: flex;
+    animation: resultPop 0.5s ease;
+  }
+
+  .bytebucht-result.noluck {
+    background: #f5f5f5;
+    border-color: #ddd;
+  }
+
+  .bytebucht-code-box {
+    background: #f5f5f5;
+    padding: 15px 25px;
+    border-radius: 8px;
+    border: 2px dashed #333;
+    font-family: 'Courier New', monospace;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #000;
+    position: relative;
+    margin-top: 10px;
+  }
+
+  .bytebucht-copy-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+
+  .bytebucht-copy-btn:hover {
+    background: #333;
+    transform: scale(1.05);
+  }
+
+  .bytebucht-copy-btn.copied {
+    background: #4caf50;
+  }
+
+  @keyframes resultPop {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const wheel = document.getElementById('bytebucht-wheel');
+  const spinBtn = document.getElementById('bytebucht-spin-btn');
+  const resultDiv = document.getElementById('bytebucht-result');
+  const attemptsCount = document.getElementById('attempts-count');
+  const segments = document.querySelectorAll('.segment');
+  
+  let isSpinning = false;
+  let currentRotation = 0;
+  
+  // Versuche aus localStorage laden oder auf 3 setzen
+  let attemptsLeft = parseInt(localStorage.getItem('bytebucht-attempts')) || 3;
+  attemptsCount.textContent = attemptsLeft;
+  
+  // Button deaktivieren wenn keine Versuche mehr
+  if (attemptsLeft <= 0) {
+    spinBtn.disabled = true;
+    spinBtn.textContent = 'KEINE VERSUCHE MEHR';
+  }
+
+  spinBtn.addEventListener('click', function() {
+    if (isSpinning || attemptsLeft <= 0) return;
+    
+    isSpinning = true;
+    spinBtn.disabled = true;
+    resultDiv.classList.remove('show', 'noluck');
+    resultDiv.innerHTML = '';
+    
+    // Versuche reduzieren
+    attemptsLeft--;
+    localStorage.setItem('bytebucht-attempts', attemptsLeft);
+    attemptsCount.textContent = attemptsLeft;
+    
+    // 5-10 volle Umdrehungen + zufälliger Endwinkel
+    const spins = Math.floor(Math.random() * 6) + 5;
+    const extraDegrees = Math.floor(Math.random() * 360);
+    const totalRotation = currentRotation + (spins * 360) + extraDegrees;
+    
+    wheel.style.transform = 'rotate(' + totalRotation + 'deg)';
+    currentRotation = totalRotation % 360;
+    
+    // Warte auf Animation-Ende
+    setTimeout(function() {
+      let finalRotation = currentRotation % 360;
+      if (finalRotation < 0) finalRotation += 360;
+      
+      let pointerAngle = (360 - finalRotation) % 360;
+      
+      let prize = '';
+      let code = '';
+      
+      if (pointerAngle >= 0 && pointerAngle < 60) {
+        prize = 'FREESHIP';
+        code = 'BF-FREESHIP';
+      } else if (pointerAngle >= 60 && pointerAngle < 120) {
+        prize = '20%';
+        code = 'BF-SAVE20';
+      } else if (pointerAngle >= 120 && pointerAngle < 180) {
+        prize = 'No Luck';
+        code = '';
+      } else if (pointerAngle >= 180 && pointerAngle < 240) {
+        prize = '5%';
+        code = 'BF-SAVE5';
+      } else if (pointerAngle >= 240 && pointerAngle < 300) {
+        prize = '10%';
+        code = 'BF-SAVE10';
+      } else {
+        prize = '15%';
+        code = 'BF-SAVE15';
+      }
+      
+      // Zeige Gewinn
+      if (code) {
+        resultDiv.innerHTML = 
+          '<div>🎉 Du hast gewonnen: ' + prize + '!</div>' +
+          '<div class="bytebucht-code-box" id="prize-code">' + code + '</div>' +
+          '<button class="bytebucht-copy-btn" id="copy-btn">CODE KOPIEREN</button>';
+        
+        // Copy Button Funktionalität
+        document.getElementById('copy-btn').addEventListener('click', function() {
+          const codeText = document.getElementById('prize-code').textContent;
+          navigator.clipboard.writeText(codeText).then(function() {
+            const btn = document.getElementById('copy-btn');
+            btn.textContent = '✓ KOPIERT!';
+            btn.classList.add('copied');
+            setTimeout(function() {
+              btn.textContent = 'CODE KOPIEREN';
+              btn.classList.remove('copied');
+            }, 2000);
+          });
+        });
+      } else {
+        // No Luck Meldung
+        resultDiv.classList.add('noluck');
+        if (attemptsLeft > 0) {
+          resultDiv.innerHTML = '<div style="font-size: 22px;">😅 Schade, probier es nochmal!</div>' +
+                               '<div style="font-size: 14px; margin-top: 10px; opacity: 0.7;">Du hast noch ' + attemptsLeft + ' Versuch' + (attemptsLeft === 1 ? '' : 'e') + ' übrig</div>';
+        } else {
+          resultDiv.innerHTML = '<div style="font-size: 22px;">😅 Schade, keine Versuche mehr übrig!</div>' +
+                               '<div style="font-size: 14px; margin-top: 10px; opacity: 0.7;">Aber schau gerne in unserem Shop vorbei 🛍️</div>';
+        }
+      }
+      
+      resultDiv.classList.add('show');
+      
+      isSpinning = false;
+      
+      // Button Status aktualisieren
+      if (attemptsLeft > 0) {
+        spinBtn.disabled = false;
+      } else {
+        spinBtn.disabled = true;
+        spinBtn.textContent = 'KEINE VERSUCHE MEHR';
+      }
+    }, 4000);
+  });
+})();
+</script>
